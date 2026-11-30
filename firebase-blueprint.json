@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile data for registered buyers, sellers, agents, agencies, and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["buyer", "seller", "agent", "agency", "admin"] },
+        "agencyName": { "type": "string", "maxLength": 150 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing including sales and rentals across Angola.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "ownerEmail": { "type": "string", "maxLength": 256 },
+        "ownerPhone": { "type": "string", "maxLength": 30 },
+        "ownerWhatsapp": { "type": "string", "maxLength": 30 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "businessType": { "type": "string", "enum": ["venda", "arrendamento"] },
+        "propertyType": { "type": "string", "enum": ["apartamento", "moradia", "terreno", "escritorio", "comercial", "quinta", "armazem"] },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AOA"] },
+        "province": { "type": "string", "maxLength": 80 },
+        "municipality": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "addressReference": { "type": "string", "maxLength": 200 },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "area": { "type": "number" },
+        "parkingSpots": { "type": "number" },
+        "features": { "type": "array" },
+        "images": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "published", "in_review", "rejected", "suspended", "rented", "sold", "archived"] },
+        "riskLevel": { "type": "string", "enum": ["low", "moderate", "high"] },
+        "moderationNotes": { "type": "string", "maxLength": 1000 },
+        "isFeatured": { "type": "boolean" },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "title", "description", "businessType", "propertyType", "price", "province", "municipality", "status", "riskLevel", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User saved/favorited properties.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 256 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 160 },
+        "propertyPrice": { "type": "number" },
+        "propertyImage": { "type": "string", "maxLength": 1000 },
+        "propertyLocation": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["userId", "propertyId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Flag/report on a property listing submitted by users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterEmail": { "type": "string", "maxLength": 256 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "dismissed", "action_taken"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["reporterId", "propertyId", "reason", "description", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative actions and automated moderation events log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 100 },
+        "performedBy": { "type": "string", "maxLength": 128 },
+        "performedByEmail": { "type": "string", "maxLength": 256 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["action", "performedBy", "createdAt"]
+    },
+    "PropertyLead": {
+      "title": "PropertyLead",
+      "description": "Inquiries and scheduled visit requests from potential buyers/tenants to property owners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderPhone": { "type": "string", "maxLength": 30 },
+        "senderEmail": { "type": "string", "maxLength": 256 },
+        "preferredDate": { "type": "string", "maxLength": 30 },
+        "preferredTime": { "type": "string", "maxLength": 30 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "contacted", "completed"] },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["propertyId", "ownerId", "senderName", "senderPhone", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Profiles for registered users, indexed by their Firebase Auth UID."
+    },
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Angola real estate listings with status, prices in AOA, and moderation indicators."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User saved properties keyed by userId_propertyId."
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "User reports against suspicious or abusive listings."
+    },
+    "/leads/{leadId}": {
+      "schema": "PropertyLead",
+      "description": "Visit requests and inquiries directed to property owners."
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Audit trails for administrative and moderation actions."
+    }
+  }
+}

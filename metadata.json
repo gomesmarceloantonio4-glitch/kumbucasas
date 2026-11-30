@@ -1,0 +1,6 @@
+{
+  "name": "KumbuCasa - Plataforma Imobiliária de Angola",
+  "description": "Plataforma imobiliária de referência em Angola. Encontre, compre, venda ou arrende casas, apartamentos e terrenos em Luanda e em todo o país com confiança.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

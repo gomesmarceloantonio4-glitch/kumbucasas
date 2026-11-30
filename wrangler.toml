@@ -1,0 +1,9 @@
+# Configuração Oficial Cloudflare Pages — KumbuCasa Angola
+name = "kumbucasa"
+compatibility_date = "2025-09-01"
+pages_build_output_dir = "dist"
+
+# Variáveis públicas do frontend (configure GEMINI_API_KEY como Secret no painel da Cloudflare)
+[vars]
+VITE_SUPABASE_URL = "https://fsxfvcpbkhvewfefgliq.supabase.co"
+VITE_SUPABASE_ANON_KEY = "sb_publishable_wPyZBlACYAtObkZzyb0GUg_yGX5u25R"

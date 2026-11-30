@@ -1,0 +1,29 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/gemini",
+      "mountPath": "/api",
+      "method": "OPTIONS",
+      "module": [
+        "api/gemini.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/gemini",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/gemini.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/health",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/health.ts:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

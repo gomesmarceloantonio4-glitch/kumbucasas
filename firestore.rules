@@ -1,0 +1,131 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'gomesmarceloantonio4@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Admins collection
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // User Profiles
+    match /profiles/{userId} {
+      allow get: if isSignedIn() && (
+        request.auth.uid == userId ||
+        isAdmin() ||
+        resource.data.role in ['agent', 'agency', 'seller']
+      );
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        incoming().uid == request.auth.uid &&
+        (incoming().role != 'admin' || isAdmin());
+      allow update: if isSignedIn() && (
+        (request.auth.uid == userId && (incoming().role == existing().role || isAdmin())) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Real Estate Properties
+    match /properties/{propertyId} {
+      allow get: if resource.data.status == 'published' ||
+        (isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin()));
+
+      allow list: if resource.data.status == 'published' ||
+        (isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin()));
+
+      allow create: if isSignedIn() &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().title is string && incoming().title.size() <= 160 &&
+        incoming().description is string && incoming().description.size() <= 5000 &&
+        incoming().price is number && incoming().price >= 0 &&
+        incoming().businessType in ['venda', 'arrendamento'] &&
+        incoming().propertyType in ['apartamento', 'moradia', 'terreno', 'escritorio', 'comercial', 'quinta', 'armazem'] &&
+        (incoming().status in ['draft', 'published', 'in_review'] || isAdmin());
+
+      allow update: if isSignedIn() && (
+        (existing().ownerId == request.auth.uid &&
+         incoming().ownerId == existing().ownerId &&
+         incoming().title is string && incoming().title.size() <= 160 &&
+         incoming().description is string && incoming().description.size() <= 5000 &&
+         incoming().price is number && incoming().price >= 0) ||
+        isAdmin()
+      );
+
+      allow delete: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // User Favorites
+    match /favorites/{favoriteId} {
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Listing Reports
+    match /reports/{reportId} {
+      allow get: if isSignedIn() && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() &&
+        incoming().reporterId == request.auth.uid &&
+        incoming().reason is string && incoming().reason.size() <= 100 &&
+        incoming().description is string && incoming().description.size() <= 1000;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Property Leads & Visit Inquiries
+    match /leads/{leadId} {
+      allow get: if isSignedIn() && (resource.data.ownerId == request.auth.uid || resource.data.senderEmail == request.auth.token.email || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if incoming().propertyId is string &&
+        incoming().senderName is string && incoming().senderName.size() <= 120 &&
+        incoming().senderPhone is string && incoming().senderPhone.size() <= 30 &&
+        incoming().message is string && incoming().message.size() <= 1000;
+      allow update: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Audit Logs
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}
