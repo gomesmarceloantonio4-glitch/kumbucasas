@@ -83,9 +83,9 @@ export const Header: React.FC<HeaderProps> = ({
                 setMobileMenuOpen(false);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+              className="inline-flex shrink-0 items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-[10px] sm:text-sm font-bold shadow-sm transition-colors"
             >
-              <User className="w-4 h-4" />
+              <User className="w-3 h-3 sm:w-4 sm:h-4" />
               <span>Entrar / Criar conta</span>
             </button>
           )}
