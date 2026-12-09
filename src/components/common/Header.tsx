@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* CTA de autenticação junto à marca, no canto superior esquerdo */}
-          {!user && (
+          {!user && currentView === 'home' && (
             <button
               onClick={() => {
                 setCurrentView('login');
