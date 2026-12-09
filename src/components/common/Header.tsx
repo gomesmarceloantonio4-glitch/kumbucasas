@@ -75,6 +75,21 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
+          {/* CTA de autenticação junto à marca, no canto superior esquerdo */}
+          {!user && (
+            <button
+              onClick={() => {
+                setCurrentView('login');
+                setMobileMenuOpen(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+            >
+              <User className="w-4 h-4" />
+              <span>Entrar / Criar conta</span>
+            </button>
+          )}
+
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             <button
@@ -248,22 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 )}
               </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setCurrentView('login');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border transition-all text-sm font-bold ${
-                  currentView === 'login'
-                    ? 'bg-emerald-900 text-white border-emerald-950 shadow-sm'
-                    : 'border-emerald-900/20 hover:border-emerald-800 text-emerald-950 hover:bg-emerald-50/50'
-                }`}
-              >
-                <User className="w-4 h-4 text-emerald-700" />
-                <span>Entrar / Registar</span>
-              </button>
-            )}
+) : null}
           </div>
 
           {/* Mobile burger toggle */}
